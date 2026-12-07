@@ -1,0 +1,30 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# Prisma client sinh tự động (npm run build / postinstall tự tạo)
+/src/generated/
+
+# môi trường & bí mật — KHÔNG BAO GIỜ commit
+.env
+.env.*
+!.env.example
+
+# upload cục bộ (dev) và sao lưu
+/uploads/
+/storage/
+/backups/
+*.dump
+
+# test & công cụ
+/coverage/
+/test-results/
+/playwright-report/
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
+.vercel
