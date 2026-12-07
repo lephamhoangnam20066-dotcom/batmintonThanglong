@@ -1,0 +1,1568 @@
+// =====================================================================
+// FILE ĐƯỢC SINH TỰ ĐỘNG từ prisma/schema.draft.prisma — KHÔNG sửa tay.
+// Chạy `npm run db:schema` sau khi sửa draft.
+// =====================================================================
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ------------------------------- ENUMS -------------------------------
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+
+  @@map("user_status")
+}
+
+enum UserTokenPurpose {
+  PASSWORD_RESET
+  EMAIL_VERIFY
+
+  @@map("user_token_purpose")
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+
+  @@map("verification_status")
+}
+
+enum VenueStatus {
+  DRAFT
+  PUBLISHED
+  UNPUBLISHED
+  SUSPENDED
+
+  @@map("venue_status")
+}
+
+enum BookingMode {
+  AUTO
+  MANUAL
+
+  @@map("booking_mode")
+}
+
+enum CourtStatus {
+  ACTIVE
+  MAINTENANCE
+  INACTIVE
+
+  @@map("court_status")
+}
+
+enum CourtSurface {
+  PVC
+  WOOD
+  CONCRETE
+  SYNTHETIC
+
+  @@map("court_surface")
+}
+
+enum DayType {
+  ALL
+  WEEKDAY
+  WEEKEND
+  HOLIDAY
+
+  @@map("day_type")
+}
+
+enum PriceLabel {
+  STANDARD
+  PEAK
+  OFF_PEAK
+
+  @@map("price_label")
+}
+
+enum TimeSlotKind {
+  BOOKING
+  BLOCK
+
+  @@map("time_slot_kind")
+}
+
+enum BookingStatus {
+  PENDING_CONFIRMATION
+  PENDING_PAYMENT
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  REJECTED
+  EXPIRED
+  NO_SHOW
+
+  @@map("booking_status")
+}
+
+enum PaymentStatus {
+  UNPAID
+  VERIFYING
+  PAID
+  PARTIALLY_REFUNDED
+  REFUNDED
+  FAILED
+
+  @@map("payment_status")
+}
+
+enum BookingSource {
+  WEB
+  OWNER_MANUAL
+
+  @@map("booking_source")
+}
+
+enum ActorSide {
+  CUSTOMER
+  OWNER
+  STAFF
+  ADMIN
+  SYSTEM
+
+  @@map("actor_side")
+}
+
+enum BookingDetailType {
+  COURT
+  SERVICE
+
+  @@map("booking_detail_type")
+}
+
+enum StatusField {
+  STATUS
+  PAYMENT_STATUS
+
+  @@map("status_field")
+}
+
+enum PaymentMethod {
+  CASH
+  BANK_TRANSFER
+  DEMO_GATEWAY
+  VNPAY
+  MOMO
+
+  @@map("payment_method")
+}
+
+enum PaymentTxnStatus {
+  PENDING
+  VERIFYING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+
+  @@map("payment_txn_status")
+}
+
+enum RefundStatus {
+  PENDING
+  COMPLETED
+  FAILED
+
+  @@map("refund_status")
+}
+
+enum InvoiceStatus {
+  ISSUED
+  VOID
+
+  @@map("invoice_status")
+}
+
+enum PromotionScope {
+  PLATFORM
+  OWNER
+
+  @@map("promotion_scope")
+}
+
+enum DiscountType {
+  PERCENT
+  FIXED
+
+  @@map("discount_type")
+}
+
+enum PromotionUsageStatus {
+  APPLIED
+  REVERTED
+
+  @@map("promotion_usage_status")
+}
+
+enum LoyaltyTxnType {
+  EARN
+  REDEEM
+  ADJUST
+  EXPIRE
+
+  @@map("loyalty_txn_type")
+}
+
+enum ReviewStatus {
+  PUBLISHED
+  HIDDEN
+
+  @@map("review_status")
+}
+
+enum NotificationCategory {
+  BOOKING
+  PAYMENT
+  PROMOTION
+  MESSAGE
+  MATCH
+  SYSTEM
+
+  @@map("notification_category")
+}
+
+enum EmailStatus {
+  QUEUED
+  SENT
+  FAILED
+  DEMO_LOGGED
+
+  @@map("email_status")
+}
+
+enum MessageSide {
+  CUSTOMER
+  VENUE
+
+  @@map("message_side")
+}
+
+enum SkillLevel {
+  ANY
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+
+  @@map("skill_level")
+}
+
+enum MatchVisibility {
+  PUBLIC
+  PRIVATE
+
+  @@map("match_visibility")
+}
+
+enum MatchStatus {
+  OPEN
+  FULL
+  CANCELLED
+  FINISHED
+
+  @@map("match_status")
+}
+
+enum ParticipantRole {
+  HOST
+  PLAYER
+
+  @@map("participant_role")
+}
+
+enum ParticipantStatus {
+  JOINED
+  PENDING
+  DECLINED
+  LEFT
+  REMOVED
+
+  @@map("participant_status")
+}
+
+enum MatchInvitationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+
+  @@map("match_invitation_status")
+}
+
+enum TournamentTeamStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  WITHDRAWN
+
+  @@map("tournament_team_status")
+}
+
+/// Lệ phí giải đấu là MÔ PHỎNG: không có tiền thật đi qua nền tảng. UNPAID → PAID khi đội trưởng bấm "thanh toán giả lập"
+/// hoặc ban tổ chức xác nhận đã nhận (chuyển khoản/tiền mặt ngoài hệ thống).
+enum TournamentFeeStatus {
+  NOT_REQUIRED
+  UNPAID
+  PAID
+
+  @@map("tournament_fee_status")
+}
+
+enum TournamentFeeMethod {
+  DEMO_GATEWAY
+  ORGANIZER_CONFIRMED
+
+  @@map("tournament_fee_method")
+}
+
+enum TournamentMatchStatus {
+  PENDING // chờ đội thắng của các trận trước
+  READY // đã đủ hai đội, chờ nhập kết quả
+  DONE
+
+  @@map("tournament_match_status")
+}
+
+enum TournamentStatus {
+  DRAFT
+  OPEN
+  ONGOING
+  FINISHED
+  CANCELLED
+
+  @@map("tournament_status")
+}
+
+enum TicketCategory {
+  BOOKING
+  PAYMENT
+  VENUE
+  ACCOUNT
+  REPORT_VIOLATION
+  OTHER
+
+  @@map("ticket_category")
+}
+
+enum TicketPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+
+  @@map("ticket_priority")
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+
+  @@map("ticket_status")
+}
+
+// ------------------------- TÀI KHOẢN & PHÂN QUYỀN -------------------------
+
+model User {
+  id              String     @id @default(uuid(7)) @db.Uuid
+  email           String?    @unique // luôn lowercase (CHECK trong DB)
+  phone           String?    @unique // chuẩn hóa dạng +84xxxxxxxxx
+  passwordHash    String?    @map("password_hash")
+  fullName        String     @map("full_name")
+  avatarUrl       String?    @map("avatar_url")
+  status          UserStatus @default(ACTIVE)
+  locale          String     @default("vi")
+  emailVerifiedAt DateTime?  @map("email_verified_at") @db.Timestamptz(3)
+  phoneVerifiedAt DateTime?  @map("phone_verified_at") @db.Timestamptz(3)
+  lastLoginAt     DateTime?  @map("last_login_at") @db.Timestamptz(3)
+  createdAt       DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  sessions             Session[]
+  tokens               UserToken[]
+  userRoles            UserRole[]               @relation("UserRoleUser")
+  grantedRoles         UserRole[]               @relation("UserRoleGrantedBy")
+  customerProfile      CustomerProfile?
+  ownerProfile         OwnerProfile?            @relation("OwnerProfileUser")
+  ownerVerifications   OwnerProfile[]           @relation("OwnerProfileVerifiedBy")
+  staffProfile         StaffProfile?
+  bookings             Booking[]
+  createdSlots         TimeSlot[]
+  paymentsVerified     Payment[]
+  refundsProcessed     Refund[]
+  createdPromotions    Promotion[]              @relation("PromotionCreatedBy")
+  issuedPromotions     Promotion[]              @relation("PromotionIssuedTo")
+  promotionUsages      PromotionUsage[]
+  loyaltyTransactions  LoyaltyTransaction[]
+  reviews              Review[]
+  favorites            Favorite[]
+  notifications        Notification[]
+  notificationPrefs    NotificationPreference[]
+  emailOutbox          EmailOutbox[]
+  conversations        Conversation[]
+  messages             Message[]
+  hostedMatches        Match[]
+  matchParticipations  MatchParticipant[]
+  playerGroups         PlayerGroup[]
+  groupMemberships     PlayerGroupMember[]
+  organizedTournaments Tournament[]
+  tournamentTeams      TournamentTeam[]
+  invitationsReceived  MatchInvitation[]        @relation("InvitationInvitee")
+  invitationsSent      MatchInvitation[]        @relation("InvitationInviter")
+  tickets              SupportTicket[]          @relation("TicketReporter")
+  assignedTickets      SupportTicket[]          @relation("TicketAssignee")
+  ticketMessages       TicketMessage[]
+  auditLogs            AuditLog[]
+  settingsUpdated      PlatformSetting[]
+  statusHistory        BookingStatusHistory[]
+
+  @@map("users")
+}
+
+model Session {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  tokenHash  String    @unique @map("token_hash") // sha256(token) — token gốc chỉ nằm trong cookie
+  userAgent  String?   @map("user_agent")
+  ip         String?
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(3)
+  lastUsedAt DateTime  @default(now()) @map("last_used_at") @db.Timestamptz(3)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model UserToken {
+  id        String           @id @default(uuid(7)) @db.Uuid
+  userId    String           @map("user_id") @db.Uuid
+  purpose   UserTokenPurpose
+  tokenHash String           @unique @map("token_hash")
+  expiresAt DateTime         @map("expires_at") @db.Timestamptz(3)
+  usedAt    DateTime?        @map("used_at") @db.Timestamptz(3)
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
+  @@map("user_tokens")
+}
+
+model Role {
+  id          Int     @id @default(autoincrement())
+  code        String  @unique // CUSTOMER, OWNER, STAFF, ADMIN, SUPER_ADMIN, SUPPORT, FINANCE
+  name        String
+  description String?
+
+  userRoles UserRole[]
+
+  @@map("roles")
+}
+
+model UserRole {
+  userId      String   @map("user_id") @db.Uuid
+  roleId      Int      @map("role_id")
+  grantedById String?  @map("granted_by_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user      User  @relation("UserRoleUser", fields: [userId], references: [id], onDelete: Cascade)
+  role      Role  @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  grantedBy User? @relation("UserRoleGrantedBy", fields: [grantedById], references: [id], onDelete: SetNull)
+
+  @@id([userId, roleId])
+  @@index([roleId])
+  @@map("user_roles")
+}
+
+// ------------------------------- HỒ SƠ -------------------------------
+
+model CustomerProfile {
+  userId            String     @id @map("user_id") @db.Uuid
+  dateOfBirth       DateTime?  @map("date_of_birth") @db.Date
+  gender            String?
+  skillLevel        SkillLevel @default(ANY) @map("skill_level")
+  address           String?
+  preferredDistrict String?    @map("preferred_district")
+  loyaltyPoints     Int        @default(0) @map("loyalty_points")
+  lifetimePoints    Int        @default(0) @map("lifetime_points")
+  noShowCount       Int        @default(0) @map("no_show_count")
+  lastNoShowAt      DateTime?  @map("last_no_show_at") @db.Timestamptz(3)
+  createdAt         DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("customer_profiles")
+}
+
+model OwnerProfile {
+  id                 String             @id @default(uuid(7)) @db.Uuid
+  userId             String             @unique @map("user_id") @db.Uuid
+  businessName       String             @map("business_name")
+  taxCode            String?            @map("tax_code")
+  contactPhone       String             @map("contact_phone")
+  contactEmail       String?            @map("contact_email")
+  address            String?
+  idNumber           String?            @map("id_number") // CCCD/CMND — chỉ admin xem
+  businessLicenseNo  String?            @map("business_license_no")
+  documentKeys       String[]           @map("document_keys") // khóa file tài liệu trong storage RIÊNG TƯ
+  verificationStatus VerificationStatus @default(PENDING) @map("verification_status")
+  verifiedAt         DateTime?          @map("verified_at") @db.Timestamptz(3)
+  verifiedById       String?            @map("verified_by_id") @db.Uuid
+  rejectionReason    String?            @map("rejection_reason")
+  commissionRateBps  Int?               @map("commission_rate_bps") // ghi đè phí nền tảng (basis points); null = dùng mặc định
+  createdAt          DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime           @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user       User  @relation("OwnerProfileUser", fields: [userId], references: [id], onDelete: Cascade)
+  verifiedBy User? @relation("OwnerProfileVerifiedBy", fields: [verifiedById], references: [id], onDelete: SetNull)
+
+  venues     Venue[]
+  staff      StaffProfile[]
+  promotions Promotion[]
+
+  @@index([verificationStatus])
+  @@map("owner_profiles")
+}
+
+model StaffProfile {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  userId         String   @unique @map("user_id") @db.Uuid
+  ownerProfileId String   @map("owner_profile_id") @db.Uuid
+  title          String?
+  permissions    String[] // booking.manage, schedule.manage, pricing.view, customer.view, revenue.view, review.reply, message.reply
+  isActive       Boolean  @default(true) @map("is_active")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ownerProfile OwnerProfile       @relation(fields: [ownerProfileId], references: [id], onDelete: Cascade)
+  venueAccess  StaffVenueAccess[]
+
+  @@index([ownerProfileId])
+  @@map("staff_profiles")
+}
+
+model StaffVenueAccess {
+  staffProfileId String   @map("staff_profile_id") @db.Uuid
+  venueId        String   @map("venue_id") @db.Uuid
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  staffProfile StaffProfile @relation(fields: [staffProfileId], references: [id], onDelete: Cascade)
+  venue        Venue        @relation(fields: [venueId], references: [id], onDelete: Cascade)
+
+  @@id([staffProfileId, venueId])
+  @@index([venueId])
+  @@map("staff_venue_access")
+}
+
+// ------------------------- CƠ SỞ, SÂN, GIÁ -------------------------
+
+model Facility {
+  id        Int     @id @default(autoincrement())
+  code      String  @unique
+  name      String
+  icon      String?
+  sortOrder Int     @default(0) @map("sort_order")
+  isActive  Boolean @default(true) @map("is_active")
+
+  venues VenueFacility[]
+
+  @@map("facilities")
+}
+
+model Venue {
+  id             String      @id @default(uuid(7)) @db.Uuid
+  ownerProfileId String      @map("owner_profile_id") @db.Uuid
+  slug           String      @unique
+  name           String
+  description    String?
+  address        String
+  ward           String?
+  district       String
+  city           String
+  latitude       Float
+  longitude      Float
+  phone          String
+  email          String?
+  website        String?
+  coverImageUrl  String?     @map("cover_image_url")
+  timezone       String      @default("Asia/Ho_Chi_Minh")
+  status         VenueStatus @default(DRAFT)
+  rules          String? // nội quy
+
+  // Chính sách đặt sân
+  bookingMode            BookingMode @default(AUTO) @map("booking_mode")
+  requiresPrepayment     Boolean     @default(false) @map("requires_prepayment")
+  allowPayAtVenue        Boolean     @default(true) @map("allow_pay_at_venue")
+  allowBankTransfer      Boolean     @default(true) @map("allow_bank_transfer")
+  allowOnlinePayment     Boolean     @default(true) @map("allow_online_payment")
+  slotMinutes            Int         @default(30) @map("slot_minutes")
+  minDurationMinutes     Int         @default(60) @map("min_duration_minutes")
+  maxDurationMinutes     Int         @default(240) @map("max_duration_minutes")
+  minLeadMinutes         Int         @default(60) @map("min_lead_minutes")
+  maxAdvanceDays         Int         @default(30) @map("max_advance_days")
+  paymentHoldMinutes     Int         @default(30) @map("payment_hold_minutes")
+  confirmDeadlineMinutes Int         @default(120) @map("confirm_deadline_minutes")
+  cancellationTiers      Json        @default("[{\"hoursBefore\":24,\"refundPercent\":100},{\"hoursBefore\":12,\"refundPercent\":50},{\"hoursBefore\":0,\"refundPercent\":0}]") @map("cancellation_tiers")
+
+  // Tài khoản nhận chuyển khoản của cơ sở
+  bankName        String? @map("bank_name")
+  bankAccountNo   String? @map("bank_account_no")
+  bankAccountName String? @map("bank_account_name")
+
+  // Dữ liệu phi chuẩn hóa phục vụ tìm kiếm/sắp xếp (cập nhật bởi service)
+  searchText        String    @default("") @map("search_text") // chuẩn hóa không dấu, chữ thường
+  ratingAvg         Float     @default(0) @map("rating_avg")
+  ratingCount       Int       @default(0) @map("rating_count")
+  minPricePerHour   Int?      @map("min_price_per_hour")
+  maxPricePerHour   Int?      @map("max_price_per_hour")
+  completedBookings Int       @default(0) @map("completed_bookings")
+  publishedAt       DateTime? @map("published_at") @db.Timestamptz(3)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  ownerProfile OwnerProfile @relation(fields: [ownerProfileId], references: [id], onDelete: Restrict)
+
+  images         VenueImage[]
+  facilities     VenueFacility[]
+  operatingHours OperatingHour[]
+  courts         Court[]
+  pricingRules   PricingRule[]
+  holidays       Holiday[]
+  services       VenueService[]
+  bookings       Booking[]
+  bookingSeries  BookingSeries[]
+  invoices       Invoice[]
+  promotions     Promotion[]
+  reviews        Review[]
+  favorites      Favorite[]
+  conversations  Conversation[]
+  staffAccess    StaffVenueAccess[]
+  matches        Match[]
+  tournaments    Tournament[]
+  tickets        SupportTicket[]
+
+  @@index([status, district])
+  @@index([status, city])
+  @@index([ownerProfileId])
+  @@index([latitude, longitude])
+  @@index([ratingAvg])
+  // Tìm kiếm không dấu bằng trigram (extension pg_trgm tạo trong migration integrity_constraints)
+  @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin, map: "venues_search_text_trgm")
+  @@map("venues")
+}
+
+model VenueImage {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  venueId   String   @map("venue_id") @db.Uuid
+  url       String
+  caption   String?
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  venue Venue @relation(fields: [venueId], references: [id], onDelete: Cascade)
+
+  @@index([venueId, sortOrder])
+  @@map("venue_images")
+}
+
+model VenueFacility {
+  venueId    String  @map("venue_id") @db.Uuid
+  facilityId Int     @map("facility_id")
+  note       String?
+
+  venue    Venue    @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  facility Facility @relation(fields: [facilityId], references: [id], onDelete: Restrict)
+
+  @@id([venueId, facilityId])
+  @@index([facilityId])
+  @@map("venue_facilities")
+}
+
+model OperatingHour {
+  id          String  @id @default(uuid(7)) @db.Uuid
+  venueId     String  @map("venue_id") @db.Uuid
+  dayOfWeek   Int     @map("day_of_week") // ISO: 1 = Thứ Hai ... 7 = Chủ Nhật
+  openMinute  Int     @map("open_minute") // phút kể từ 00:00 giờ địa phương của cơ sở
+  closeMinute Int     @map("close_minute") // tối đa 1440 (24:00)
+  isClosed    Boolean @default(false) @map("is_closed")
+
+  venue Venue @relation(fields: [venueId], references: [id], onDelete: Cascade)
+
+  @@unique([venueId, dayOfWeek])
+  @@map("operating_hours")
+}
+
+model Court {
+  id          String       @id @default(uuid(7)) @db.Uuid
+  venueId     String       @map("venue_id") @db.Uuid
+  name        String
+  surface     CourtSurface @default(PVC)
+  isIndoor    Boolean      @default(true) @map("is_indoor")
+  status      CourtStatus  @default(ACTIVE)
+  description String?
+  sortOrder   Int          @default(0) @map("sort_order")
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  venue Venue @relation(fields: [venueId], references: [id], onDelete: Restrict)
+
+  images       CourtImage[]
+  pricingRules PricingRule[]
+  timeSlots    TimeSlot[]
+  details      BookingDetail[]
+  series       BookingSeries[]
+
+  @@unique([venueId, name])
+  @@index([venueId, status])
+  @@map("courts")
+}
+
+model CourtImage {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  courtId   String   @map("court_id") @db.Uuid
+  url       String
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  court Court @relation(fields: [courtId], references: [id], onDelete: Cascade)
+
+  @@index([courtId, sortOrder])
+  @@map("court_images")
+}
+
+model PricingRule {
+  id           String     @id @default(uuid(7)) @db.Uuid
+  venueId      String     @map("venue_id") @db.Uuid
+  courtId      String?    @map("court_id") @db.Uuid // null = áp dụng cho mọi sân của cơ sở
+  name         String
+  priceLabel   PriceLabel @default(STANDARD) @map("price_label")
+  dayType      DayType    @default(ALL) @map("day_type")
+  startMinute  Int        @map("start_minute")
+  endMinute    Int        @map("end_minute")
+  pricePerHour Int        @map("price_per_hour") // VND / giờ
+  priority     Int        @default(0)
+  validFrom    DateTime?  @map("valid_from") @db.Date
+  validTo      DateTime?  @map("valid_to") @db.Date
+  isActive     Boolean    @default(true) @map("is_active")
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  venue Venue  @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  court Court? @relation(fields: [courtId], references: [id], onDelete: Cascade)
+
+  @@index([venueId, isActive])
+  @@index([courtId])
+  @@map("pricing_rules")
+}
+
+model Holiday {
+  id      String   @id @default(uuid(7)) @db.Uuid
+  venueId String?  @map("venue_id") @db.Uuid // null = ngày lễ toàn hệ thống
+  date    DateTime @db.Date
+  name    String
+
+  venue Venue? @relation(fields: [venueId], references: [id], onDelete: Cascade)
+
+  @@index([date])
+  @@map("holidays")
+}
+
+model VenueService {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  venueId     String   @map("venue_id") @db.Uuid
+  name        String
+  description String?
+  unit        String   @default("lượt")
+  price       Int
+  isActive    Boolean  @default(true) @map("is_active")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  venue   Venue           @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  details BookingDetail[]
+
+  @@index([venueId, isActive])
+  @@map("venue_services")
+}
+
+// ------------------------------ ĐẶT SÂN ------------------------------
+
+// Sổ chiếm chỗ của từng sân. Mỗi dòng = một khoảng thời gian của một sân
+// đang bị giữ/đặt (BOOKING) hoặc bị khóa bởi chủ sân (BLOCK).
+// Chống chồng lấn: EXCLUDE USING gist trong migration SQL tùy chỉnh.
+model TimeSlot {
+  id              String       @id @default(uuid(7)) @db.Uuid
+  courtId         String       @map("court_id") @db.Uuid
+  startAt         DateTime     @map("start_at") @db.Timestamptz(3)
+  endAt           DateTime     @map("end_at") @db.Timestamptz(3)
+  kind            TimeSlotKind
+  bookingDetailId String?      @unique @map("booking_detail_id") @db.Uuid
+  reason          String?
+  holdExpiresAt   DateTime?    @map("hold_expires_at") @db.Timestamptz(3)
+  isActive        Boolean      @default(true) @map("is_active")
+  createdById     String?      @map("created_by_id") @db.Uuid
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  court         Court          @relation(fields: [courtId], references: [id], onDelete: Restrict)
+  bookingDetail BookingDetail? @relation(fields: [bookingDetailId], references: [id], onDelete: Cascade)
+  createdBy     User?          @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([courtId, startAt, endAt])
+  @@index([isActive, holdExpiresAt])
+  @@map("time_slots")
+}
+
+model BookingSeries {
+  id              String   @id @default(uuid(7)) @db.Uuid
+  customerId      String   @map("customer_id") @db.Uuid
+  venueId         String   @map("venue_id") @db.Uuid
+  courtId         String   @map("court_id") @db.Uuid
+  dayOfWeek       Int      @map("day_of_week")
+  startMinute     Int      @map("start_minute")
+  durationMinutes Int      @map("duration_minutes")
+  weeks           Int
+  startDate       DateTime @map("start_date") @db.Date
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  venue    Venue     @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  court    Court     @relation(fields: [courtId], references: [id], onDelete: Restrict)
+  bookings Booking[]
+
+  @@index([customerId])
+  @@map("booking_series")
+}
+
+model Booking {
+  id         String        @id @default(uuid(7)) @db.Uuid
+  code       String        @unique // mã dễ đọc, ví dụ BK-7H3K9Q
+  customerId String?       @map("customer_id") @db.Uuid // null với đơn do chủ sân tạo cho khách vãng lai
+  venueId    String        @map("venue_id") @db.Uuid
+  seriesId   String?       @map("series_id") @db.Uuid
+  source     BookingSource @default(WEB)
+
+  status        BookingStatus @default(PENDING_CONFIRMATION)
+  paymentStatus PaymentStatus @default(UNPAID) @map("payment_status")
+  paymentMethod PaymentMethod @default(CASH) @map("payment_method")
+
+  startAt DateTime @map("start_at") @db.Timestamptz(3) // = giờ bắt đầu sớm nhất của các chi tiết sân (phục vụ lọc/sweeper)
+  endAt   DateTime @map("end_at") @db.Timestamptz(3)
+
+  contactName  String  @map("contact_name")
+  contactPhone String  @map("contact_phone")
+  contactEmail String? @map("contact_email")
+  note         String?
+
+  // Tiền (VND, số nguyên)
+  subtotalAmount               Int     @map("subtotal_amount")
+  discountAmount               Int     @default(0) @map("discount_amount")
+  platformFundedDiscountAmount Int     @default(0) @map("platform_funded_discount_amount") // phần giảm giá do NỀN TẢNG chịu (mã phạm vi PLATFORM, gồm mã đổi điểm) — nền tảng bù cho chủ sân; chụp lại lúc đặt
+  totalAmount                  Int     @map("total_amount")
+  paidAmount                   Int     @default(0) @map("paid_amount")
+  refundedAmount               Int     @default(0) @map("refunded_amount")
+  promotionId                  String? @map("promotion_id") @db.Uuid
+  promotionCode                String? @map("promotion_code") // snapshot
+  platformFeeBps               Int     @default(0) @map("platform_fee_bps") // snapshot phí nền tảng (basis points)
+  platformFeeAmount            Int     @default(0) @map("platform_fee_amount")
+
+  // Vòng đời
+  confirmedAt     DateTime?  @map("confirmed_at") @db.Timestamptz(3)
+  checkedInAt     DateTime?  @map("checked_in_at") @db.Timestamptz(3)
+  completedAt     DateTime?  @map("completed_at") @db.Timestamptz(3)
+  cancelledAt     DateTime?  @map("cancelled_at") @db.Timestamptz(3)
+  cancelledBySide ActorSide? @map("cancelled_by_side")
+  cancelReason    String?    @map("cancel_reason")
+  rejectionReason String?    @map("rejection_reason")
+  reminderSentAt  DateTime?  @map("reminder_sent_at") @db.Timestamptz(3)
+  createdAt       DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  customer  User?          @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  venue     Venue          @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  series    BookingSeries? @relation(fields: [seriesId], references: [id], onDelete: SetNull)
+  promotion Promotion?     @relation(fields: [promotionId], references: [id], onDelete: SetNull)
+
+  details        BookingDetail[]
+  history        BookingStatusHistory[]
+  payments       Payment[]
+  refunds        Refund[]
+  invoice        Invoice?
+  promotionUsage PromotionUsage?
+  review         Review?
+  loyaltyTxns    LoyaltyTransaction[]
+  match          Match?
+  tickets        SupportTicket[]
+
+  @@index([venueId, startAt])
+  @@index([customerId, startAt(sort: Desc)])
+  @@index([status, startAt])
+  @@index([venueId, status])
+  @@index([createdAt])
+  @@index([startAt]) // báo cáo toàn hệ thống: lọc theo khoảng ngày chơi, không có venue_id
+  @@map("bookings")
+}
+
+model BookingDetail {
+  id             String            @id @default(uuid(7)) @db.Uuid
+  bookingId      String            @map("booking_id") @db.Uuid
+  type           BookingDetailType
+  courtId        String?           @map("court_id") @db.Uuid
+  serviceId      String?           @map("service_id") @db.Uuid
+  description    String // snapshot, ví dụ "Sân 3 · 18:00–19:30"
+  startAt        DateTime?         @map("start_at") @db.Timestamptz(3)
+  endAt          DateTime?         @map("end_at") @db.Timestamptz(3)
+  quantity       Int               @default(1)
+  unitPrice      Int               @map("unit_price")
+  amount         Int
+  priceBreakdown Json?             @map("price_breakdown") // từng đoạn 30′: [{from,to,rate,label,ruleId,amount}]
+  createdAt      DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  booking  Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  court    Court?        @relation(fields: [courtId], references: [id], onDelete: Restrict)
+  service  VenueService? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  timeSlot TimeSlot?
+
+  @@index([bookingId])
+  @@index([courtId, startAt])
+  @@map("booking_details")
+}
+
+model BookingStatusHistory {
+  id          String      @id @default(uuid(7)) @db.Uuid
+  bookingId   String      @map("booking_id") @db.Uuid
+  field       StatusField
+  fromValue   String?     @map("from_value")
+  toValue     String      @map("to_value")
+  actorUserId String?     @map("actor_user_id") @db.Uuid
+  actorSide   ActorSide   @default(SYSTEM) @map("actor_side")
+  note        String?
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  actor   User?   @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([bookingId, createdAt])
+  @@map("booking_status_history")
+}
+
+// ------------------------ THANH TOÁN, HOÀN TIỀN ------------------------
+
+model Payment {
+  id             String           @id @default(uuid(7)) @db.Uuid
+  bookingId      String           @map("booking_id") @db.Uuid
+  method         PaymentMethod
+  status         PaymentTxnStatus @default(PENDING)
+  amount         Int
+  currency       String           @default("VND")
+  providerTxnRef String?          @map("provider_txn_ref") // mã giao dịch phía cổng thanh toán
+  reference      String? // nội dung chuyển khoản / mã tham chiếu
+  receiptKey     String?          @map("receipt_key") // ảnh biên lai chuyển khoản
+  isDemo         Boolean          @default(false) @map("is_demo")
+  rawPayload     Json?            @map("raw_payload")
+  failureReason  String?          @map("failure_reason")
+  paidAt         DateTime?        @map("paid_at") @db.Timestamptz(3)
+  verifiedById   String?          @map("verified_by_id") @db.Uuid
+  verifiedAt     DateTime?        @map("verified_at") @db.Timestamptz(3)
+  createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  booking    Booking  @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  verifiedBy User?    @relation(fields: [verifiedById], references: [id], onDelete: SetNull)
+  refunds    Refund[]
+
+  @@unique([method, providerTxnRef])
+  @@index([bookingId])
+  @@index([status, createdAt])
+  @@map("payments")
+}
+
+model Refund {
+  id              String       @id @default(uuid(7)) @db.Uuid
+  bookingId       String       @map("booking_id") @db.Uuid
+  paymentId       String?      @map("payment_id") @db.Uuid
+  amount          Int
+  cancellationFee Int          @default(0) @map("cancellation_fee")
+  policyPercent   Int?         @map("policy_percent")
+  status          RefundStatus @default(PENDING)
+  reason          String
+  providerRef     String?      @map("provider_ref")
+  processedById   String?      @map("processed_by_id") @db.Uuid
+  processedAt     DateTime?    @map("processed_at") @db.Timestamptz(3)
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  booking     Booking  @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  payment     Payment? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+  processedBy User?    @relation(fields: [processedById], references: [id], onDelete: SetNull)
+
+  @@index([bookingId])
+  @@index([status])
+  @@map("refunds")
+}
+
+model Invoice {
+  id            String        @id @default(uuid(7)) @db.Uuid
+  invoiceNo     String        @unique @map("invoice_no") // BR-2026-000123
+  bookingId     String        @unique @map("booking_id") @db.Uuid
+  venueId       String        @map("venue_id") @db.Uuid
+  status        InvoiceStatus @default(ISSUED)
+  buyerName     String        @map("buyer_name")
+  buyerPhone    String?       @map("buyer_phone")
+  buyerEmail    String?       @map("buyer_email")
+  sellerName    String        @map("seller_name")
+  sellerAddress String        @map("seller_address")
+  subtotal      Int
+  discount      Int
+  total         Int
+  lines         Json // snapshot các dòng chi tiết
+  issuedAt      DateTime      @default(now()) @map("issued_at") @db.Timestamptz(3)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  venue   Venue   @relation(fields: [venueId], references: [id], onDelete: Restrict)
+
+  @@index([venueId, issuedAt])
+  @@map("invoices")
+}
+
+// ------------------------ KHUYẾN MÃI & TÍCH ĐIỂM ------------------------
+
+model Promotion {
+  id                String         @id @default(uuid(7)) @db.Uuid
+  code              String         @unique // luôn UPPERCASE
+  name              String
+  description       String?
+  scope             PromotionScope
+  ownerProfileId    String?        @map("owner_profile_id") @db.Uuid
+  venueId           String?        @map("venue_id") @db.Uuid
+  discountType      DiscountType   @map("discount_type")
+  discountValue     Int            @map("discount_value") // % (1–100) hoặc số tiền VND
+  maxDiscountAmount Int?           @map("max_discount_amount")
+  minOrderAmount    Int            @default(0) @map("min_order_amount")
+  validFrom         DateTime       @map("valid_from") @db.Timestamptz(3)
+  validTo           DateTime       @map("valid_to") @db.Timestamptz(3)
+  daysOfWeek        Int[]          @map("days_of_week") // ISO 1–7; rỗng = mọi ngày
+  startMinute       Int?           @map("start_minute")
+  endMinute         Int?           @map("end_minute")
+  usageLimitTotal   Int?           @map("usage_limit_total")
+  usageLimitPerUser Int            @default(1) @map("usage_limit_per_user")
+  usedCount         Int            @default(0) @map("used_count")
+  isActive          Boolean        @default(true) @map("is_active")
+  isPublic          Boolean        @default(true) @map("is_public")
+  createdById       String?        @map("created_by_id") @db.Uuid
+  issuedToUserId    String?        @map("issued_to_user_id") @db.Uuid // mã cá nhân (đổi từ điểm thưởng): chỉ người này dùng được
+  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  ownerProfile OwnerProfile? @relation(fields: [ownerProfileId], references: [id], onDelete: Cascade)
+  venue        Venue?        @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  createdBy    User?         @relation("PromotionCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  issuedTo     User?         @relation("PromotionIssuedTo", fields: [issuedToUserId], references: [id], onDelete: Cascade)
+
+  bookings            Booking[]
+  usages              PromotionUsage[]
+  loyaltyTransactions LoyaltyTransaction[]
+
+  @@index([scope, isActive, validTo])
+  @@index([ownerProfileId])
+  @@index([issuedToUserId])
+  @@map("promotions")
+}
+
+model PromotionUsage {
+  id             String               @id @default(uuid(7)) @db.Uuid
+  promotionId    String               @map("promotion_id") @db.Uuid
+  bookingId      String               @unique @map("booking_id") @db.Uuid // BR-10: mỗi đơn tối đa một mã
+  userId         String?              @map("user_id") @db.Uuid
+  discountAmount Int                  @map("discount_amount")
+  status         PromotionUsageStatus @default(APPLIED)
+  createdAt      DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  promotion Promotion @relation(fields: [promotionId], references: [id], onDelete: Restrict)
+  booking   Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  user      User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([promotionId, userId])
+  @@map("promotion_usage")
+}
+
+model LoyaltyTransaction {
+  id           String         @id @default(uuid(7)) @db.Uuid
+  userId       String         @map("user_id") @db.Uuid
+  bookingId    String?        @map("booking_id") @db.Uuid
+  promotionId  String?        @map("promotion_id") @db.Uuid // REDEEM: mã giảm giá đã phát hành cho lần đổi này
+  type         LoyaltyTxnType
+  points       Int
+  balanceAfter Int            @map("balance_after")
+  note         String?
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  booking   Booking?   @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  promotion Promotion? @relation(fields: [promotionId], references: [id], onDelete: SetNull)
+
+  @@unique([bookingId, type]) // mỗi đơn chỉ cộng điểm một lần (idempotent)
+  @@index([userId, createdAt])
+  @@map("loyalty_transactions")
+}
+
+// ------------------------- ĐÁNH GIÁ & YÊU THÍCH -------------------------
+
+model Review {
+  id             String       @id @default(uuid(7)) @db.Uuid
+  bookingId      String       @unique @map("booking_id") @db.Uuid
+  customerId     String       @map("customer_id") @db.Uuid
+  venueId        String       @map("venue_id") @db.Uuid
+  rating         Int
+  comment        String?
+  status         ReviewStatus @default(PUBLISHED)
+  ownerReply     String?      @map("owner_reply")
+  ownerRepliedAt DateTime?    @map("owner_replied_at") @db.Timestamptz(3)
+  aiSentiment    String?      @map("ai_sentiment") // positive | neutral | negative
+  aiTopics       String[]     @map("ai_topics")
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  booking  Booking       @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  customer User          @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  venue    Venue         @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  images   ReviewImage[]
+
+  @@index([venueId, status, createdAt(sort: Desc)])
+  @@index([customerId])
+  @@map("reviews")
+}
+
+model ReviewImage {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  reviewId  String   @map("review_id") @db.Uuid
+  url       String
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  review Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@index([reviewId])
+  @@map("review_images")
+}
+
+model Favorite {
+  userId    String   @map("user_id") @db.Uuid
+  venueId   String   @map("venue_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  venue Venue @relation(fields: [venueId], references: [id], onDelete: Cascade)
+
+  @@id([userId, venueId])
+  @@index([venueId])
+  @@map("favorites")
+}
+
+// ----------------------- THÔNG BÁO & TIN NHẮN -----------------------
+
+model Notification {
+  id        String               @id @default(uuid(7)) @db.Uuid
+  userId    String               @map("user_id") @db.Uuid
+  category  NotificationCategory
+  type      String // ví dụ booking.confirmed
+  title     String
+  body      String
+  data      Json? // { href, bookingId, ... }
+  readAt    DateTime?            @map("read_at") @db.Timestamptz(3)
+  createdAt DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+model NotificationPreference {
+  userId   String               @map("user_id") @db.Uuid
+  category NotificationCategory
+  inApp    Boolean              @default(true) @map("in_app")
+  email    Boolean              @default(true)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, category])
+  @@map("notification_preferences")
+}
+
+model EmailOutbox {
+  id        String      @id @default(uuid(7)) @db.Uuid
+  userId    String?     @map("user_id") @db.Uuid
+  toEmail   String      @map("to_email")
+  subject   String
+  bodyText  String      @map("body_text")
+  bodyHtml  String?     @map("body_html")
+  template  String?
+  status    EmailStatus @default(QUEUED)
+  attempts  Int         @default(0)
+  lastError String?     @map("last_error")
+  sentAt    DateTime?   @map("sent_at") @db.Timestamptz(3)
+  createdAt DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@map("email_outbox")
+}
+
+model Conversation {
+  id                 String    @id @default(uuid(7)) @db.Uuid
+  venueId            String    @map("venue_id") @db.Uuid
+  customerId         String    @map("customer_id") @db.Uuid
+  bookingId          String?   @map("booking_id") @db.Uuid // ngữ cảnh đơn đặt (tùy chọn)
+  lastMessageAt      DateTime  @default(now()) @map("last_message_at") @db.Timestamptz(3)
+  customerLastReadAt DateTime? @map("customer_last_read_at") @db.Timestamptz(3)
+  venueLastReadAt    DateTime? @map("venue_last_read_at") @db.Timestamptz(3)
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  venue    Venue     @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  customer User      @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@unique([venueId, customerId])
+  @@index([customerId, lastMessageAt(sort: Desc)])
+  @@index([venueId, lastMessageAt(sort: Desc)])
+  @@map("conversations")
+}
+
+model Message {
+  id             String      @id @default(uuid(7)) @db.Uuid
+  conversationId String      @map("conversation_id") @db.Uuid
+  senderId       String      @map("sender_id") @db.Uuid
+  senderSide     MessageSide @map("sender_side")
+  body           String
+  createdAt      DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
+}
+
+// ------------------------- CỘNG ĐỒNG & TRẬN ĐẤU -------------------------
+
+model Match {
+  id            String          @id @default(uuid(7)) @db.Uuid
+  code          String          @unique // dùng cho đường dẫn chia sẻ
+  hostId        String          @map("host_id") @db.Uuid
+  venueId       String?         @map("venue_id") @db.Uuid
+  bookingId     String?         @unique @map("booking_id") @db.Uuid
+  title         String
+  description   String?
+  startAt       DateTime        @map("start_at") @db.Timestamptz(3)
+  endAt         DateTime        @map("end_at") @db.Timestamptz(3)
+  locationText  String?         @map("location_text")
+  skillLevel    SkillLevel      @default(ANY) @map("skill_level")
+  visibility    MatchVisibility @default(PUBLIC)
+  maxPlayers    Int             @default(4) @map("max_players")
+  costPerPlayer Int?            @map("cost_per_player")
+  status        MatchStatus     @default(OPEN)
+  createdAt     DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  host         User               @relation(fields: [hostId], references: [id], onDelete: Cascade)
+  venue        Venue?             @relation(fields: [venueId], references: [id], onDelete: SetNull)
+  booking      Booking?           @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  participants MatchParticipant[]
+  invitations  MatchInvitation[]
+
+  @@index([visibility, status, startAt])
+  @@index([hostId])
+  @@map("matches")
+}
+
+model MatchParticipant {
+  matchId   String            @map("match_id") @db.Uuid
+  userId    String            @map("user_id") @db.Uuid
+  role      ParticipantRole   @default(PLAYER)
+  status    ParticipantStatus @default(JOINED)
+  createdAt DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime          @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([matchId, userId])
+  @@index([userId, status])
+  @@map("match_participants")
+}
+
+model PlayerGroup {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  ownerId     String   @map("owner_id") @db.Uuid
+  name        String
+  description String?
+  inviteCode  String   @unique @map("invite_code") // bí mật: ai có mã thì vào được nhóm; chủ nhóm đổi mã để chặn người không mong muốn
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  owner   User                @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  members PlayerGroupMember[] // luôn gồm cả chủ nhóm
+
+  @@index([ownerId])
+  @@map("player_groups")
+}
+
+model PlayerGroupMember {
+  groupId   String   @map("group_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  group PlayerGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, userId])
+  @@index([userId])
+  @@map("player_group_members")
+}
+
+/// Lời mời vào trận: chủ trận mời người cùng nhóm bạn; mỗi người tối đa MỘT lời mời cho mỗi trận (không mời lại để tránh làm phiền).
+model MatchInvitation {
+  matchId     String                @map("match_id") @db.Uuid
+  userId      String                @map("user_id") @db.Uuid
+  invitedById String                @map("invited_by_id") @db.Uuid
+  status      MatchInvitationStatus @default(PENDING)
+  createdAt   DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime              @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  match     Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user      User  @relation("InvitationInvitee", fields: [userId], references: [id], onDelete: Cascade)
+  invitedBy User  @relation("InvitationInviter", fields: [invitedById], references: [id], onDelete: Cascade)
+
+  @@id([matchId, userId])
+  @@index([userId, status])
+  @@map("match_invitations")
+}
+
+/// Giải đấu loại trực tiếp (SINGLE_ELIMINATION). Lệ phí chỉ để thông tin — nền tảng KHÔNG thu hộ.
+model Tournament {
+  id          String           @id @default(uuid(7)) @db.Uuid
+  organizerId String           @map("organizer_id") @db.Uuid
+  venueId     String?          @map("venue_id") @db.Uuid
+  name        String
+  description String?
+  format      String // hiện chỉ SINGLE_ELIMINATION (CHECK ở DB)
+  startDate   DateTime         @map("start_date") @db.Date
+  endDate     DateTime         @map("end_date") @db.Date
+  entryFee    Int              @default(0) @map("entry_fee")
+  maxTeams    Int              @map("max_teams")
+  status      TournamentStatus @default(DRAFT)
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  organizer User              @relation(fields: [organizerId], references: [id], onDelete: Cascade)
+  venue     Venue?            @relation(fields: [venueId], references: [id], onDelete: SetNull)
+  teams     TournamentTeam[]
+  matches   TournamentMatch[]
+
+  @@index([status, startDate])
+  @@index([organizerId])
+  @@map("tournaments")
+}
+
+model TournamentTeam {
+  id           String               @id @default(uuid(7)) @db.Uuid
+  tournamentId String               @map("tournament_id") @db.Uuid
+  captainId    String               @map("captain_id") @db.Uuid
+  name         String
+  partnerName  String?              @map("partner_name") // người đánh cùng (đôi) — chỉ là tên, không cần có tài khoản
+  status       TournamentTeamStatus @default(PENDING)
+  feeAmount    Int                  @default(0) @map("fee_amount") // lệ phí tại lúc đăng ký (chụp lại: ban tổ chức đổi lệ phí sau đó không ảnh hưởng)
+  feeStatus    TournamentFeeStatus  @default(NOT_REQUIRED) @map("fee_status")
+  feeMethod    TournamentFeeMethod? @map("fee_method")
+  feePaidAt    DateTime?            @map("fee_paid_at") @db.Timestamptz(3)
+  createdAt    DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime             @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tournament Tournament        @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  captain    User              @relation(fields: [captainId], references: [id], onDelete: Cascade)
+  asTeamA    TournamentMatch[] @relation("MatchTeamA")
+  asTeamB    TournamentMatch[] @relation("MatchTeamB")
+  wins       TournamentMatch[] @relation("MatchWinner")
+
+  @@index([tournamentId, status])
+  @@index([captainId])
+  @@map("tournament_teams")
+}
+
+/// Một trận trong sơ đồ. Vòng 1 là vòng đầu; trận (round, slot) đẩy đội thắng vào (round+1, slot/2).
+model TournamentMatch {
+  id           String                @id @default(uuid(7)) @db.Uuid
+  tournamentId String                @map("tournament_id") @db.Uuid
+  round        Int
+  slot         Int
+  teamAId      String?               @map("team_a_id") @db.Uuid
+  teamBId      String?               @map("team_b_id") @db.Uuid
+  winnerId     String?               @map("winner_id") @db.Uuid
+  isBye        Boolean               @default(false) @map("is_bye") // vòng 1 chỉ có một đội: đi tiếp luôn
+  scoreText    String?               @map("score_text")
+  status       TournamentMatchStatus @default(PENDING)
+  playedAt     DateTime?             @map("played_at") @db.Timestamptz(3)
+  updatedAt    DateTime              @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tournament Tournament      @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  teamA      TournamentTeam? @relation("MatchTeamA", fields: [teamAId], references: [id], onDelete: SetNull)
+  teamB      TournamentTeam? @relation("MatchTeamB", fields: [teamBId], references: [id], onDelete: SetNull)
+  winner     TournamentTeam? @relation("MatchWinner", fields: [winnerId], references: [id], onDelete: SetNull)
+
+  @@unique([tournamentId, round, slot])
+  @@map("tournament_matches")
+}
+
+// ----------------------------- HỖ TRỢ -----------------------------
+
+model SupportTicket {
+  id          String         @id @default(uuid(7)) @db.Uuid
+  code        String         @unique
+  reporterId  String         @map("reporter_id") @db.Uuid
+  category    TicketCategory
+  priority    TicketPriority @default(NORMAL)
+  status      TicketStatus   @default(OPEN)
+  subject     String
+  body        String
+  bookingId   String?        @map("booking_id") @db.Uuid
+  venueId     String?        @map("venue_id") @db.Uuid
+  targetType  String?        @map("target_type") // với REPORT_VIOLATION: REVIEW | VENUE | USER | MESSAGE
+  targetId    String?        @map("target_id") @db.Uuid
+  assigneeId  String?        @map("assignee_id") @db.Uuid
+  aiCategory  String?        @map("ai_category")
+  aiSentiment String?        @map("ai_sentiment")
+  resolvedAt  DateTime?      @map("resolved_at") @db.Timestamptz(3)
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  reporter User     @relation("TicketReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  assignee User?    @relation("TicketAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  booking  Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  venue    Venue?   @relation(fields: [venueId], references: [id], onDelete: SetNull)
+
+  messages TicketMessage[]
+
+  @@index([status, priority, createdAt])
+  @@index([reporterId])
+  @@index([venueId])
+  @@map("support_tickets")
+}
+
+model TicketMessage {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  ticketId  String   @map("ticket_id") @db.Uuid
+  authorId  String   @map("author_id") @db.Uuid
+  isStaff   Boolean  @default(false) @map("is_staff")
+  body      String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  ticket SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId, createdAt])
+  @@map("ticket_messages")
+}
+
+// ----------------------- NỀN TẢNG & VẬN HÀNH -----------------------
+
+model AuditLog {
+  id             String    @id @default(uuid(7)) @db.Uuid
+  actorId        String?   @map("actor_id") @db.Uuid
+  actorSide      ActorSide @default(SYSTEM) @map("actor_side")
+  action         String // ví dụ booking.confirm, owner.approve
+  entityType     String    @map("entity_type")
+  entityId       String?   @map("entity_id") @db.Text
+  venueId        String?   @map("venue_id") @db.Uuid
+  ownerProfileId String?   @map("owner_profile_id") @db.Uuid
+  before         Json?
+  after          Json?
+  ip             String?
+  userAgent      String?   @map("user_agent")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+  @@index([venueId, createdAt])
+  @@index([ownerProfileId, createdAt])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model RateLimit {
+  key         String   @id
+  count       Int      @default(0)
+  windowStart DateTime @default(now()) @map("window_start") @db.Timestamptz(3)
+  expiresAt   DateTime @map("expires_at") @db.Timestamptz(3)
+
+  @@index([expiresAt])
+  @@map("rate_limits")
+}
+
+model PlatformSetting {
+  key         String   @id
+  value       Json
+  updatedById String?  @map("updated_by_id") @db.Uuid
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  updatedBy User? @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@map("platform_settings")
+}
+
+model Banner {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  title     String
+  subtitle  String?
+  imageUrl  String?   @map("image_url")
+  linkUrl   String?   @map("link_url")
+  sortOrder Int       @default(0) @map("sort_order")
+  isActive  Boolean   @default(true) @map("is_active")
+  startsAt  DateTime? @map("starts_at") @db.Timestamptz(3)
+  endsAt    DateTime? @map("ends_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("banners")
+}
+
+model FaqItem {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  category    String   @default("general")
+  question    String
+  answer      String
+  sortOrder   Int      @default(0) @map("sort_order")
+  isPublished Boolean  @default(true) @map("is_published")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("faq_items")
+}
+
+model StaticPage {
+  slug        String   @id
+  title       String
+  body        String // Markdown
+  isPublished Boolean  @default(true) @map("is_published")
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("static_pages")
+}

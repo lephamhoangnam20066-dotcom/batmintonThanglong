@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Xanh Thanh Xuân — ảnh minh họa">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="hsl(160 60% 32%)"/><stop offset="1" stop-color="hsl(160 55% 18%)"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="0.5" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg2)"/>
+  <rect width="800" height="500" fill="url(#glow2)"/>
+  <g transform="translate(140 -285.4328358208955)">
+    <rect width="520" height="236.71641791044775" fill="#2a9d6b" rx="2"/>
+    <rect width="520" height="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="0" y1="17.850746268656717" x2="520" y2="17.850746268656717" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="0" y1="218.86567164179104" x2="520" y2="218.86567164179104" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="260" y1="0" x2="260" y2="236.71641791044775" stroke="#fff" stroke-width="3"/>
+    <line x1="183.16417910447763" y1="0" x2="183.16417910447763" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="336.8358208955224" y1="0" x2="336.8358208955224" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="29.492537313432837" y1="0" x2="29.492537313432837" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="490.5074626865672" y1="0" x2="490.5074626865672" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="29.492537313432837" y1="118.35820895522387" x2="183.16417910447763" y2="118.35820895522387" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="336.8358208955224" y1="118.35820895522387" x2="490.5074626865672" y2="118.35820895522387" stroke="#ffffff" stroke-width="2" fill="none"/>
+  </g><g transform="translate(140 -30.716417910447745)">
+    <rect width="520" height="236.71641791044775" fill="#2a9d6b" rx="2"/>
+    <rect width="520" height="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="0" y1="17.850746268656717" x2="520" y2="17.850746268656717" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="0" y1="218.86567164179104" x2="520" y2="218.86567164179104" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="260" y1="0" x2="260" y2="236.71641791044775" stroke="#fff" stroke-width="3"/>
+    <line x1="183.16417910447763" y1="0" x2="183.16417910447763" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="336.8358208955224" y1="0" x2="336.8358208955224" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="29.492537313432837" y1="0" x2="29.492537313432837" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="490.5074626865672" y1="0" x2="490.5074626865672" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="29.492537313432837" y1="118.35820895522387" x2="183.16417910447763" y2="118.35820895522387" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="336.8358208955224" y1="118.35820895522387" x2="490.5074626865672" y2="118.35820895522387" stroke="#ffffff" stroke-width="2" fill="none"/>
+  </g><g transform="translate(140 224)">
+    <rect width="520" height="236.71641791044775" fill="#2a9d6b" rx="2"/>
+    <rect width="520" height="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="0" y1="17.850746268656717" x2="520" y2="17.850746268656717" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="0" y1="218.86567164179104" x2="520" y2="218.86567164179104" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="260" y1="0" x2="260" y2="236.71641791044775" stroke="#fff" stroke-width="3"/>
+    <line x1="183.16417910447763" y1="0" x2="183.16417910447763" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="336.8358208955224" y1="0" x2="336.8358208955224" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="29.492537313432837" y1="0" x2="29.492537313432837" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="490.5074626865672" y1="0" x2="490.5074626865672" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="29.492537313432837" y1="118.35820895522387" x2="183.16417910447763" y2="118.35820895522387" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="336.8358208955224" y1="118.35820895522387" x2="490.5074626865672" y2="118.35820895522387" stroke="#ffffff" stroke-width="2" fill="none"/>
+  </g><g transform="translate(140 478.7164179104478)">
+    <rect width="520" height="236.71641791044775" fill="#2a9d6b" rx="2"/>
+    <rect width="520" height="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="0" y1="17.850746268656717" x2="520" y2="17.850746268656717" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="0" y1="218.86567164179104" x2="520" y2="218.86567164179104" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="260" y1="0" x2="260" y2="236.71641791044775" stroke="#fff" stroke-width="3"/>
+    <line x1="183.16417910447763" y1="0" x2="183.16417910447763" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="336.8358208955224" y1="0" x2="336.8358208955224" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="29.492537313432837" y1="0" x2="29.492537313432837" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="490.5074626865672" y1="0" x2="490.5074626865672" y2="236.71641791044775" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="29.492537313432837" y1="118.35820895522387" x2="183.16417910447763" y2="118.35820895522387" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="336.8358208955224" y1="118.35820895522387" x2="490.5074626865672" y2="118.35820895522387" stroke="#ffffff" stroke-width="2" fill="none"/>
+  </g>
+  <rect y="430" width="800" height="70" fill="#000" opacity="0.38"/>
+  <text x="32" y="474" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#fff">Xanh Thanh Xuân</text>
+  <text x="768" y="474" text-anchor="end" font-family="system-ui, sans-serif" font-size="14" fill="#fff" opacity="0.8">Ảnh minh họa dữ liệu mẫu</text>
+</svg>

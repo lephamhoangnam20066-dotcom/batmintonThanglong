@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Phượng Hoàng Mỹ Đình — ảnh minh họa">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="hsl(225 60% 32%)"/><stop offset="1" stop-color="hsl(225 55% 18%)"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="0.5" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg3)"/>
+  <rect width="800" height="500" fill="url(#glow3)"/>
+  <polygon points="90,0 35,430 145,430" fill="#fff" opacity="0.07"/><rect x="68" y="14" width="44" height="9" rx="4" fill="#fff" opacity="0.85"/><polygon points="215,0 160,430 270,430" fill="#fff" opacity="0.07"/><rect x="193" y="14" width="44" height="9" rx="4" fill="#fff" opacity="0.85"/><polygon points="340,0 285,430 395,430" fill="#fff" opacity="0.07"/><rect x="318" y="14" width="44" height="9" rx="4" fill="#fff" opacity="0.85"/><polygon points="465,0 410,430 520,430" fill="#fff" opacity="0.07"/><rect x="443" y="14" width="44" height="9" rx="4" fill="#fff" opacity="0.85"/><polygon points="590,0 535,430 645,430" fill="#fff" opacity="0.07"/><rect x="568" y="14" width="44" height="9" rx="4" fill="#fff" opacity="0.85"/><polygon points="715,0 660,430 770,430" fill="#fff" opacity="0.07"/><rect x="693" y="14" width="44" height="9" rx="4" fill="#fff" opacity="0.85"/><g transform="translate(400 235) rotate(-35) scale(4.2)" fill="#ffffff">
+    <circle cx="0" cy="22" r="9"/>
+    <path d="M-9 18 L-24 -20 Q0 -30 24 -20 L9 18 Z" opacity="0.92"/>
+    <path d="M-5 -24 L-3 16 M5 -24 L3 16 M0 -26 L0 16" stroke="#fff" stroke-width="1.6" fill="none" opacity="0.7"/>
+  </g><g transform="translate(150 330) rotate(-35) scale(1.6)" fill="#d7f5e0">
+    <circle cx="0" cy="22" r="9"/>
+    <path d="M-9 18 L-24 -20 Q0 -30 24 -20 L9 18 Z" opacity="0.92"/>
+    <path d="M-5 -24 L-3 16 M5 -24 L3 16 M0 -26 L0 16" stroke="#fff" stroke-width="1.6" fill="none" opacity="0.7"/>
+  </g><g transform="translate(660 150) rotate(-35) scale(1.2)" fill="#d7f5e0">
+    <circle cx="0" cy="22" r="9"/>
+    <path d="M-9 18 L-24 -20 Q0 -30 24 -20 L9 18 Z" opacity="0.92"/>
+    <path d="M-5 -24 L-3 16 M5 -24 L3 16 M0 -26 L0 16" stroke="#fff" stroke-width="1.6" fill="none" opacity="0.7"/>
+  </g>
+  <rect y="430" width="800" height="70" fill="#000" opacity="0.38"/>
+  <text x="32" y="474" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#fff">Phượng Hoàng Mỹ Đình</text>
+  <text x="768" y="474" text-anchor="end" font-family="system-ui, sans-serif" font-size="14" fill="#fff" opacity="0.8">Ảnh minh họa dữ liệu mẫu</text>
+</svg>

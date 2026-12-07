@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sài Gòn Xanh Bình Thạnh — ảnh minh họa">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="hsl(170 60% 32%)"/><stop offset="1" stop-color="hsl(170 55% 18%)"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.5" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg1)"/>
+  <rect width="800" height="500" fill="url(#glow1)"/>
+  <g transform="translate(100 110)">
+    <rect width="600" height="273.13432835820896" fill="#23957a" rx="2"/>
+    <rect width="600" height="273.13432835820896" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="0" y1="20.597014925373138" x2="600" y2="20.597014925373138" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="0" y1="252.53731343283582" x2="600" y2="252.53731343283582" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="300" y1="0" x2="300" y2="273.13432835820896" stroke="#fff" stroke-width="3"/>
+    <line x1="211.34328358208955" y1="0" x2="211.34328358208955" y2="273.13432835820896" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="388.65671641791045" y1="0" x2="388.65671641791045" y2="273.13432835820896" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="34.02985074626866" y1="0" x2="34.02985074626866" y2="273.13432835820896" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="565.9701492537314" y1="0" x2="565.9701492537314" y2="273.13432835820896" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="34.02985074626866" y1="136.56716417910448" x2="211.34328358208955" y2="136.56716417910448" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <line x1="388.65671641791045" y1="136.56716417910448" x2="565.9701492537314" y2="136.56716417910448" stroke="#ffffff" stroke-width="2" fill="none"/>
+  </g><g transform="translate(690 90) rotate(-35) scale(1.3)" fill="#fff">
+    <circle cx="0" cy="22" r="9"/>
+    <path d="M-9 18 L-24 -20 Q0 -30 24 -20 L9 18 Z" opacity="0.92"/>
+    <path d="M-5 -24 L-3 16 M5 -24 L3 16 M0 -26 L0 16" stroke="#fff" stroke-width="1.6" fill="none" opacity="0.7"/>
+  </g>
+  <rect y="430" width="800" height="70" fill="#000" opacity="0.38"/>
+  <text x="32" y="474" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#fff">Sài Gòn Xanh Bình Thạnh</text>
+  <text x="768" y="474" text-anchor="end" font-family="system-ui, sans-serif" font-size="14" fill="#fff" opacity="0.8">Ảnh minh họa dữ liệu mẫu</text>
+</svg>
